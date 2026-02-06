@@ -4,6 +4,7 @@ const ws_1 = require("ws");
 let allSockets = [];
 const wss = new ws_1.WebSocketServer({ port: 8080 });
 wss.on("connection", (socket) => {
+    console.log("user connected");
     socket.on("message", (message) => {
         const parsedMessage = JSON.parse(message.toString());
         if (parsedMessage.type === "join") {

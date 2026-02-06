@@ -10,6 +10,7 @@ let allSockets:User[]=[];
 const wss = new WebSocketServer({port:8080});
 
 wss.on("connection",(socket)=>{
+    console.log("user connected");
     socket.on("message",(message)=>{
         const parsedMessage=JSON.parse(message.toString());
         if(parsedMessage.type==="join"){
